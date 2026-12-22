@@ -213,4 +213,10 @@ To confirm that VirtualBox can start a VM:
 
 ------------------------------------------------------------------------
 
-**End of SOP**
+## Document Ownership
+
+**Prepared By:** Mynul Islam Soiket  
+**Document:** Oracle VM VirtualBox Installation SOP  
+**Purpose:** Windows 10/11 and Linux Installation Guide
+
+---
