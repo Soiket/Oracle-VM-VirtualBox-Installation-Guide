@@ -105,7 +105,7 @@ Downloads](https://www.virtualbox.org/wiki/Linux_Downloads)**
 Download the Ubuntu Server 24.04 LTS installation ISO from the official
 Ubuntu website:
 
-**[Download Ubuntu Server 24.04 LTS]([https://ubuntu.com/download/server](https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-live-server-amd64.iso)])**
+**[Download Ubuntu Server 24.04 LTS](https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-live-server-amd64.iso)**
 
 You can also browse the official Ubuntu 24.04 release directory:
 
