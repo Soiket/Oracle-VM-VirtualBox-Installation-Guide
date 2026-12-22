@@ -118,20 +118,12 @@ Downloads](https://www.virtualbox.org/wiki/Linux_Downloads)**
 Download the Ubuntu Server 24.04 LTS installation ISO from the official
 Ubuntu website:
 
-**[Download Ubuntu Server 24.04 LTS](https://ubuntu.com/download/server)**
+**[Download Ubuntu Server 24.04 LTS]([https://ubuntu.com/download/server](https://releases.ubuntu.com/24.04.5/ubuntu-24.04.5-live-server-amd64.iso))**
 
 You can also browse the official Ubuntu 24.04 release directory:
 
 **[Ubuntu 24.04 LTS ISO files](https://releases.ubuntu.com/24.04/)**
 
-- **Operating system:** Ubuntu Server 24.04 LTS
-- **Architecture:** AMD64 (64-bit / x86_64)
-- **File format:** ISO
-- **Use:** Installation media for the VirtualBox training VM
-
-> **Important:** Download the Ubuntu Server ISO (not the Ubuntu Desktop
-> ISO). Use the official release directory to select the latest available
-> Ubuntu 24.04 point-release ISO.
 
 ## 5. Install VirtualBox on Windows 10/11
 
@@ -338,10 +330,8 @@ network connectivity.
 
 ## Document Ownership
 
-**Prepared By:** [Soiket](https://www.linkedin.com/in/soiket/ "LinkedIn Profile")  
+**Prepared By:** [Mynul Islam Soiket](https://www.linkedin.com/in/soiket/ "LinkedIn Profile")  
 **Document:** Oracle VM VirtualBox Installation SOP  
 **Purpose:** Windows 10/11 and Linux Installation Guide
 
 ---
-
-**End of SOP**
