@@ -32,6 +32,57 @@ Before starting, make sure that:
 -   You have enough free disk space for VirtualBox and the virtual
     machines you plan to create.
 
+### 3.1 Minimum Host PC Requirements
+
+The following are the minimum practical host PC resources for running one
+Ubuntu Server 24.04 LTS virtual machine for basic Linux training.
+
+| Hardware | Minimum Requirement |
+|---|---:|
+| Processor | 2 cores (64-bit) |
+| RAM | 4 GB |
+| Free disk space | 30 GB |
+| Architecture | x86_64 (64-bit) |
+| Hardware virtualization | Intel VT-x or AMD-V enabled in BIOS/UEFI |
+
+> **Note:** These are practical minimum recommendations for this training
+> environment, not the official minimum system requirements for VirtualBox.
+> A PC with 4 GB RAM may run slowly while the VM is running. Close
+> unnecessary applications to improve performance.
+
+### 3.2 Ubuntu Server 24.04 LTS VM Configuration
+
+Use the following allocation when creating the training virtual machine:
+
+| Configuration | Recommended Allocation |
+|---|---|
+| VM name | Ubuntu-24.04-Server |
+| Operating system | Ubuntu Server 24.04 LTS (64-bit) |
+| CPU | 1–2 vCPUs |
+| RAM | 2 GB (2048 MB) |
+| Virtual disk | 20 GB |
+| Disk format | VDI |
+| Disk allocation | Dynamically allocated |
+| Network adapter | NAT |
+
+**Training topics:**
+
+- Linux installation and basic commands.
+- Filesystem navigation and file management.
+- User and group management.
+- File permissions and ownership.
+- APT package management.
+- SSH server installation and configuration.
+- IP address and basic network configuration.
+- Service management with systemd.
+- Bash scripting basics.
+- Process and resource monitoring.
+
+> **Resource guidance:** Do not allocate all host CPU cores or physical
+> memory to the VM. Leave sufficient resources for Windows or Linux on
+> the host. Keep in mind that snapshots and additional VM files require
+> extra disk space.
+
 ## 4. Download VirtualBox
 
 ### 4.1 Windows 10/11
@@ -61,6 +112,26 @@ Downloads](https://www.virtualbox.org/wiki/Linux_Downloads)**
 
 > **Important:** Do not install a package intended for a different Linux
 > distribution or release.
+
+### 4.3 Ubuntu Server 24.04 LTS ISO Download
+
+Download the Ubuntu Server 24.04 LTS installation ISO from the official
+Ubuntu website:
+
+**[Download Ubuntu Server 24.04 LTS](https://ubuntu.com/download/server)**
+
+You can also browse the official Ubuntu 24.04 release directory:
+
+**[Ubuntu 24.04 LTS ISO files](https://releases.ubuntu.com/24.04/)**
+
+- **Operating system:** Ubuntu Server 24.04 LTS
+- **Architecture:** AMD64 (64-bit / x86_64)
+- **File format:** ISO
+- **Use:** Installation media for the VirtualBox training VM
+
+> **Important:** Download the Ubuntu Server ISO (not the Ubuntu Desktop
+> ISO). Use the official release directory to select the latest available
+> Ubuntu 24.04 point-release ISO.
 
 ## 5. Install VirtualBox on Windows 10/11
 
@@ -135,25 +206,75 @@ After installation, verify the following:
 -   [ ] The PC has been restarted if required by the installer.
 -   [ ] Hardware virtualization is enabled.
 
-## 8. Create a test virtual machine (optional)
+## 8. Create and Install Ubuntu Server 24.04 LTS in VirtualBox
 
-To confirm that VirtualBox can start a VM:
+Use the Ubuntu Server 24.04 LTS ISO downloaded in Section 4.3.
 
-1.  Open VirtualBox Manager.
+### 8.1 Create the virtual machine
+
+1.  Open **Oracle VM VirtualBox Manager**.
 2.  Select **New**.
-3.  Enter a name for the test VM.
-4.  Select the operating system type and version.
-5.  Assign memory and virtual disk capacity appropriate for your PC and
-    guest OS.
-6.  Complete the wizard.
-7.  Attach installation media (ISO) for an operating system you are
-    authorized to install.
-8.  Start the VM and follow the guest operating system's installation
-    steps.
+3.  Enter the VM name: `Ubuntu-24.04-Server`.
+4.  Set the ISO image to the downloaded Ubuntu Server 24.04 LTS ISO.
+5.  Select **Linux** as the operating system type and **Ubuntu (64-bit)**
+    as the version, if prompted.
+6.  Allocate **1–2 vCPUs**. Use 1 vCPU on a low-resource PC and 2 vCPUs
+    if the host has enough CPU capacity.
+7.  Allocate **2 GB RAM (2048 MB)** for the training VM. On a 4 GB host,
+    close other applications and expect limited performance.
+8.  Create a virtual hard disk with the following settings:
+    - Disk format: **VDI**
+    - Storage allocation: **Dynamically allocated**
+    - Virtual disk size: **20 GB**
+9.  Review the settings and select **Finish**.
 
-> **Resource guidance:** Do not allocate all host CPU cores or physical
-> memory to a VM. Leave enough resources for the host operating system
-> and other applications.
+### 8.2 Configure the VM network
+
+1.  Select the Ubuntu VM and open **Settings → Network**.
+2.  Under **Adapter 1**, enable **Network Adapter**.
+3.  Set **Attached to** as **NAT**.
+4.  Select **OK** to save the settings.
+
+NAT is suitable for basic internet access from the guest VM. Advanced
+networking exercises, such as connecting to the VM from other devices,
+may require a different adapter mode or port forwarding.
+
+### 8.3 Install Ubuntu Server
+
+1.  Select the VM and click **Start**.
+2.  Follow the Ubuntu Server installer on screen.
+3.  Select the language, keyboard layout, and network configuration.
+4.  Use the guided storage option to install Ubuntu on the VM's virtual
+    disk. Confirm that the target is the virtual disk, not a physical
+    host disk.
+5.  Configure the user account, hostname, and password.
+6.  If offered, enable **Install OpenSSH server** if SSH practice is part
+    of the training.
+7.  Complete the installation and reboot the VM when prompted.
+8.  If the installer asks you to remove installation media, eject the
+    ISO from **Devices → Optical Drives** and press Enter to reboot.
+9.  Log in using the account created during installation.
+
+### 8.4 Verify Ubuntu installation
+
+After logging in, run:
+
+```bash
+lsb_release -a
+uname -r
+free -h
+df -h
+ip -br address
+```
+
+Confirm that Ubuntu 24.04 LTS is installed and that the VM has working
+network connectivity.
+
+> **Resource guidance:** The minimum host recommendation in this SOP is
+> 4 GB RAM and 30 GB free disk space. Running a 2 GB VM on a 4 GB host
+> leaves limited memory for Windows or Linux. Close unnecessary host
+> applications and do not run multiple VMs at the same time. A host with
+> more RAM will provide a smoother experience.
 
 ## 9. Troubleshooting
 
@@ -194,6 +315,8 @@ To confirm that VirtualBox can start a VM:
 
 ## 10. Official resources
 
+-   [Ubuntu Server 24.04 LTS download](https://ubuntu.com/download/server)
+
 -   [VirtualBox 7.2.24 Windows
     installer](https://download.virtualbox.org/virtualbox/7.2.24/VirtualBox-7.2.24-175303-Win.exe)
 -   [VirtualBox Linux
@@ -213,15 +336,12 @@ To confirm that VirtualBox can start a VM:
 
 ------------------------------------------------------------------------
 
----
-
 ## Document Ownership
 
-**Prepared By:** [Mynul Islam Soiket](https://www.linkedin.com/in/soiket/ "LinkedIn Profile")
-
-**Document:** Oracle VM VirtualBox Installation SOP
-
+**Prepared By:** [Soiket](https://www.linkedin.com/in/soiket/ "LinkedIn Profile")  
+**Document:** Oracle VM VirtualBox Installation SOP  
 **Purpose:** Windows 10/11 and Linux Installation Guide
 
 ---
----
+
+**End of SOP**
