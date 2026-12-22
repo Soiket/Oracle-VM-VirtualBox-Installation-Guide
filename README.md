@@ -65,19 +65,6 @@ Use the following allocation when creating the training virtual machine:
 | Disk allocation | Dynamically allocated |
 | Network adapter | NAT |
 
-**Training topics:**
-
-- Linux installation and basic commands.
-- Filesystem navigation and file management.
-- User and group management.
-- File permissions and ownership.
-- APT package management.
-- SSH server installation and configuration.
-- IP address and basic network configuration.
-- Service management with systemd.
-- Bash scripting basics.
-- Process and resource monitoring.
-
 > **Resource guidance:** Do not allocate all host CPU cores or physical
 > memory to the VM. Leave sufficient resources for Windows or Linux on
 > the host. Keep in mind that snapshots and additional VM files require
