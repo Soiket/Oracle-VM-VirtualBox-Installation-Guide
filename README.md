@@ -83,6 +83,9 @@ Installer file:
 
 `VirtualBox-7.2.24-175303-Win.exe`
 
+**[Tutorial for Oracle VirtuaBbox Installations](https://www.youtube.com/watch?v=homRENM8KVY)**
+**[Tutorial for Ubuntu Installation on VirtuaBox]([https://www.youtube.com/watch?v=homRENM8KVY](https://www.youtube.com/watch?v=FO7DKzZOa30))**
+
 ### 4.2 Linux
 
 Open the official VirtualBox Linux downloads page:
